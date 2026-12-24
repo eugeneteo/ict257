@@ -153,7 +153,8 @@ For the interface shown in Red Hat's 2022 exam video, see
 [cla-video]: https://youtu.be/8UIi23AfQJM
 
 1. Red Hat, ["Red Hat Certified System Administrator exam | EX200"][ex200].
-   Retrieved 2026-07-28.
+   Retrieved 2026-07-28. Re-verified against the published objectives on
+   2026-12-24: unchanged.
 
 2. Red Hat, ["Why you should get certified by Red Hat"][why-certified].
    Retrieved 2026-07-28.

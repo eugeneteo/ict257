@@ -1,6 +1,6 @@
 ---
 name: rhel10-docs
-description: "Search official Red Hat documentation for Red Hat Enterprise Linux 10 (RHEL 10), answering with exact citations from docs.redhat.com. Use when the prompt involves triggers such as \"check Red Hat docs\", \"RHEL 10 docs\", \"what do Red Hat docs say\", \"look up RHEL documentation\", \"is X supported in RHEL 10\", \"what replaced X in RHEL 10\", \"docs.redhat.com\", \"official guidance on RHEL\"."
+description: "Search official Red Hat documentation for Red Hat Enterprise Linux 10 (RHEL 10), answering with exact citations from docs.redhat.com. Use when the prompt involves triggers such as \"check Red Hat docs\", \"RHEL 10 docs\", \"what do Red Hat docs say\", \"look up RHEL documentation\", \"is X supported in RHEL 10\", \"what replaced X in RHEL 10\", \"docs.redhat.com\", \"official guidance on RHEL\".?
 ---
 
 # RHEL 10 documentation search
@@ -38,13 +38,13 @@ Hat documentation, with a citation for every claim.
 
 ## Sample prompts
 
-1. "/rhel10-docs What replaced iptables, and which service owns the rules now?"
-2. "/rhel10-docs How do I add a new partition to a volume group and extend an XFS logical volume without unmounting it, and how do I confirm the growth took effect?"
-3. "/rhel10-docs How do I make the journal persist across reboots, and which file sets the size limit?"
-4. "/rhel10-docs How do I change an SELinux port label so a service can bind to a non-default port, and how do I verify the change survives a reboot?"
-5. "/rhel10-docs How do I boot the system into the rescue target and reset the root password from there?"
-6. "/rhel10-docs What is the difference between `systemctl mask` and `systemctl disable`?"
-7. "/rhel10-docs How do I open a port for a service with `firewall-cmd`, and how do I prove the rule is permanent rather than runtime only?"
-8. "/rhel10-docs How do I set a static IPv4 address and DNS server with `nmcli`, and which connection file does it write?"
-9. "/rhel10-docs How do I run a rootless Podman container that starts at boot under a regular user?"
-10. "/rhel10-docs How do I build a bootable RHEL 10 image with image mode and install it with `bootc`?"
+1. /rhel10-docs What replaced iptables, and which service owns the rules now?
+2. /rhel10-docs How do I add a new partition to a volume group and extend an XFS logical volume without unmounting it, and how do I confirm the growth took effect?
+3. /rhel10-docs How do I make the journal persist across reboots, and which file sets the size limit?
+4. /rhel10-docs How do I change an SELinux port label so a service can bind to a non-default port, and how do I verify the change survives a reboot?
+5. /rhel10-docs How do I boot the system into the rescue target and reset the root password from there?
+6. /rhel10-docs What is the difference between `systemctl mask` and `systemctl disable`?
+7. /rhel10-docs How do I open a port for a service with `firewall-cmd`, and how do I prove the rule is permanent rather than runtime only?
+8. /rhel10-docs How do I set a static IPv4 address and DNS server with `nmcli`, and which connection file does it write?
+9. /rhel10-docs How do I run a rootless Podman container that starts at boot under a regular user?
+10. /rhel10-docs How do I build a bootable RHEL 10 image with image mode and install it with `bootc`?

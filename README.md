@@ -24,14 +24,14 @@ The [`skills/rhel10-docs/`](skills/rhel10-docs/) skill makes your AI assistant a
 
 | Example Prompt | Week | Practises |
 | --- | --- | --- |
-| /rhel10-docs What is the difference between `systemctl mask` and `systemctl disable` on RHEL 10? | 6 | RHCSA 7.2 |
+| /rhel10-docs How do I start and stop a systemd unit, and how do I check the status of a system service? | 6 | RHCSA 7.2 |
 | /rhel10-docs How do I set a static IPv4 address and DNS server with `nmcli`, and which connection file does it write? | 7 | RHCSA 8.1/8.2 |
-| /rhel10-docs How do I make the journal persist across reboots, and which file sets the size limit? | 9 | RHCSA 4.8 |
-| /rhel10-docs How do I change an SELinux port label so a service can bind to a non-default port, and how do I verify the change survives a reboot? | 10 | RHCSA 10.7 |
+| /rhel10-docs How do I configure persistent logging with the journald RHEL system role? | 9 | RHCSA 4.8 |
+| /rhel10-docs How do I manage SELinux network port labels with the `selinux` RHEL system role, and how do I verify the port label survives a reboot? | 10 | RHCSA 10.7 |
 | /rhel10-docs How do I add a new partition to a volume group and extend an XFS logical volume without unmounting it, and how do I confirm the growth took effect? | 11 | RHCSA 5.3/6.4 |
 | [/rhel10-docs I removed the wrong logical volume and wiped its volume group by mistake. How do I restore the LVM metadata from the automatic backup, recreate the volume group and logical volumes, reactivate them, remount the file systems, and verify the setup survives a reboot?](examples/ai-answer-sample.md) | 11 | RHCSA 5.3/6.4 |
 | /rhel10-docs What replaced iptables, and how do I open a port for a service with `firewall-cmd` so the rule is permanent rather than runtime only? | 12 | RHCSA 8.4/10.1 |
-| /rhel10-docs How do I boot the system into the rescue target and reset the root password from there? | 12 | RHCSA 4.2/4.3 |
+| /rhel10-docs How do I boot the system into rescue mode to repair it, and what can I do there? | 12 | RHCSA 4.2/4.3 |
 
 **The exam has no internet and no AI.** Use these to learn the material while you study. You will not have them on the day.
 

@@ -18,14 +18,17 @@ Hat documentation, with a citation for every claim.
 
 ## How to search (two-stage)
 
-1. **Stage 1 - consult the local index first.** This repo carries a
-   generated map of the whole RHEL 10 docs tree (3547 pages):
-   - `skills/rhel10-docs/references/structure.md` - every page: category, title, slug
-   - `skills/rhel10-docs/references/toc.json` - the same, machine-readable
-   - `alt-index/keywords.md` - term -> page slugs (zero singletons)
-   - `alt-index/ideas.md` - topic clusters grouped by docs category
+1. **Stage 1 - consult the local index first.** The ict257 checkout
+   carries a generated map of the whole RHEL 10 docs tree:
+   - `<ict257-repo>/skills/rhel10-docs/references/structure.md` - every page: category, title, slug
+   - `<ict257-repo>/skills/rhel10-docs/references/toc.json` - the same, machine-readable
+   - `<ict257-repo>/alt-index/keywords.md` - term -> page slugs (zero singletons)
+   - `<ict257-repo>/alt-index/ideas.md` - topic clusters grouped by docs category
 
-   Grep these to locate the exact page slug for the question
+   These paths resolve inside the ict257 checkout (a symlinked install
+   reads this checkout directly). If the skill folder was copied outside
+   the checkout, skip stage 1 and use the host's web search instead.
+   Grep the index to locate the exact page slug for the question
    (for example `grep -i selinux alt-index/keywords.md`). Absence from the
    index never means absence from the docs; fall through to stage 2.
 2. **Stage 2 - fetch the located page.** Web fetch tools are often refused
@@ -71,21 +74,32 @@ python3 ~/code/skills-plumbing/tools/check_alt_index.py --alt-index alt-index
 
 - **Cite everything.** Every factual claim, package name, parameter, path,
   or limit carries an inline markdown link to the exact doc page or anchor.
-- **Quote syntax verbatim.** Commands, config keys, and file paths (for
-  example `/etc/dnf/dnf.conf`, `systemctl`, `nft`) must match the docs
-  character-for-character.
+- **Only cite what you fetched.** Never invent, guess, or recall a page
+  title, slug, URL, or section heading from memory. Every citation must
+  point to a page you fetched and read in this session, and the claim must
+  come from that page's text. If the fetch failed, say so instead of citing.
+- **If you do not know, say so.** If the fetched pages do not answer the
+  question, reply "this is not documented in the RHEL 10 documentation"
+  and stop. Never fill gaps from general Linux knowledge, other distros'
+  behaviour, or your training memory - even if you are confident. A
+  confident guess is a confabulation.
+- **Ground every command.** Quote commands, config keys, and file paths
+  (for example `/etc/dnf/dnf.conf`, `systemctl`, `nft`) verbatim from the
+  fetched page text, character for character. Never reconstruct syntax.
 - **Preview is not GA.** If a feature is marked Technology Preview or
   Developer Preview, label it as preview in the answer.
 - **Silence is "not documented".** If the RHEL 10 documentation does not
   cover a feature or command, say it is not documented. Do not guess.
+- **The index is an address book, never a source.** Cite the fetched
+  docs page, never `structure.md`, `toc.json`, or `alt-index/`.
 
 ## Sample prompts
 
-1. /rhel10-docs What is the difference between `systemctl mask` and `systemctl disable`?
+1. /rhel10-docs How do I start and stop a systemd unit, and how do I check the status of a system service?
 2. /rhel10-docs How do I set a static IPv4 address and DNS server with `nmcli`, and which connection file does it write?
-3. /rhel10-docs How do I make the journal persist across reboots, and which file sets the size limit?
-4. /rhel10-docs How do I change an SELinux port label so a service can bind to a non-default port, and how do I verify the change survives a reboot?
+3. /rhel10-docs How do I configure persistent logging with the journald RHEL system role?
+4. /rhel10-docs How do I manage SELinux network port labels with the `selinux` RHEL system role?
 5. /rhel10-docs How do I add a new partition to a volume group and extend an XFS logical volume without unmounting it, and how do I confirm the growth took effect?
 6. /rhel10-docs I removed the wrong logical volume and wiped its volume group by mistake. How do I restore the LVM metadata from the automatic backup, recreate the volume group and logical volumes, reactivate them, remount the file systems, and verify the setup survives a reboot?
 7. /rhel10-docs What replaced iptables, and how do I open a port for a service with `firewall-cmd` so the rule is permanent rather than runtime only?
-8. /rhel10-docs How do I boot the system into the rescue target and reset the root password from there?
+8. /rhel10-docs How do I boot the system into rescue mode to repair it, and what can I do there?

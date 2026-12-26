@@ -7,6 +7,11 @@ taught, and works out when to revise each one.
 GitHub cannot preview a spreadsheet, so download it and open it in Excel,
 LibreOffice Calc, Numbers or Google Sheets.
 
+Here is the Study plan sheet as it comes out of the box, with week 1 on
+7 January:
+
+![Study plan sheet](../images/planner-study-plan.png)
+
 ## What you set
 
 One cell. On the **Start here** sheet, enter the date of your week 1 class.

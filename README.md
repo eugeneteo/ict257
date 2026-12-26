@@ -22,7 +22,7 @@ Use these materials to prepare for the ICT257 Red Hat System Administration cour
 
 The [`skills/rhel10-docs/`](skills/rhel10-docs/) skill makes your AI assistant answer RHEL 10 questions from official Red Hat documentation only, with a citation for every claim. See [`INSTALL.md`](skills/rhel10-docs/INSTALL.md) to install it. Install it first, then start each prompt with `/rhel10-docs` as in the table. Copy the whole prompt. The Week column tells you when to try each one, and the Practises column names the exam objective it serves.
 
-| Prompt | Week | Practises |
+| Example Prompt | Week | Practises |
 | --- | --- | --- |
 | /rhel10-docs What is the difference between `systemctl mask` and `systemctl disable` on RHEL 10? | 6 | RHCSA 7.2 |
 | /rhel10-docs How do I set a static IPv4 address and DNS server with `nmcli`, and which connection file does it write? | 7 | RHCSA 8.1/8.2 |

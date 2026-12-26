@@ -38,12 +38,12 @@ Hat documentation, with a citation for every claim.
 
 ## Sample prompts
 
-1. "Check Red Hat docs — what replaced iptables in RHEL 10, and which service owns the rules?"
+1. "Check Red Hat docs. What replaced iptables in RHEL 10, and which service owns the rules?"
 2. "Per Red Hat docs, how do I add a new partition to a volume group and extend an XFS logical volume without unmounting it on RHEL 10?"
 3. "Per Red Hat docs, how do I make the journal persist across reboots on RHEL 10, and which file sets the size limit?"
 4. "Per Red Hat docs, how do I change an SELinux port label so a service can bind to a non-default port, and make it survive a reboot?"
 5. "Per Red Hat docs, how do I boot a RHEL 10 system into the rescue target and reset the root password from there?"
-6. "Check Red Hat docs — what is the difference between `systemctl mask` and `systemctl disable` on RHEL 10?"
+6. "Check Red Hat docs. What is the difference between `systemctl mask` and `systemctl disable` on RHEL 10?"
 7. "Per Red Hat docs, how do I open a port for a service with `firewall-cmd` so the change survives reboot?"
 8. "Per Red Hat docs, how do I set a static IPv4 address and DNS server with `nmcli`, and which connection file does it write?"
 9. "Per Red Hat docs, how do I run a rootless Podman container that starts at boot under a regular user?"

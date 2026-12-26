@@ -11,8 +11,7 @@ Use these materials to prepare for the ICT257 Red Hat System Administration cour
 | [`lessons.md`](lessons.md) | Fourteen weeks of teaching, ending with a revision walkthrough, followed by the exam |
 | [`examples/`](examples/) | Teaching examples and lab exercises for specific chapters |
 | [`pairings.md`](pairings.md) | Commands to pair and forms that survive a reboot |
-| [`practice.md`](practice.md) | Optional practice challenges to attempt on your own |
-| [`hints.md`](hints.md) | Hints for when you are stuck on the challenges |
+| [`practice.md`](practice.md) | **Optional** practice challenges to attempt on your own, with [`hints.md`](hints.md) for when you are stuck |
 | [`readings.md`](readings.md) | Readings for each week with exam tips |
 | [`resources.md`](resources.md) | Resources for preparing beyond the courseware |
 | [`planner/`](planner/) | A study planner with revision dates |

@@ -7,7 +7,7 @@ session, and commands are quoted verbatim.
 
 The prompt (row 9 of the [README table](../README.md#ask-your-ai-assistant)):
 
-> /rhel10-docs My RHEL 10 server fails to boot to the graphical target. When and how should I use rescue mode, emergency mode, or a changed default target? Show me `systemctl rescue`, switching targets with `systemctl isolate`, and setting the default target for the next boots.
+> /rhel10-docs My server fails to boot to the graphical target. When and how should I use rescue mode, emergency mode, or a changed default target? Show me `systemctl rescue`, switching targets with `systemctl isolate`, and setting the default target for the next boots. Which of these asks for the root password when the system boots into it?
 
 The answer:
 
@@ -67,6 +67,18 @@ symlink /etc/systemd/system/default.target -> /usr/lib/systemd/system/multi-user
 Optionally switch immediately with `# systemctl isolate default.target`,
 then verify with `# systemctl get-default` and reboot
 ([Change the default target for booting a system](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/administer-changing_the_default_target_to_boot_into)).
+
+## Which one asks for the root password
+
+This is where the honest boundary of the documentation shows. Each of the
+three pages lists the same prerequisite: "Before you begin: You have
+administrative privileges" - because `systemctl rescue`, `systemctl
+isolate`, and `systemctl set-default` all run from a shell on an already
+booted, administratively accessible system. What these pages do **not**
+document is how the boot process itself prompts for the root password
+before dropping into rescue or emergency. That detail is not documented in
+the RHEL 10 documentation, and the skill's answer says exactly that rather
+than filling the gap from older material or general knowledge.
 
 **A note on "single-user mode" from older material:** in these RHEL 10
 pages, the single-user environment is rescue mode itself. For one-off

@@ -16,19 +16,28 @@ Hat documentation, with a citation for every claim.
 - Never answer from generic Linux knowledge (Debian, Ubuntu, Arch wikis) when
   a Red Hat page can answer it.
 
-## How to search
+## How to search (two-stage)
 
-1. Use the host's web search to find the page on `docs.redhat.com`. Web
-   fetch tools are often refused with 403 by the CDN. When that happens,
-   fetch with plain `curl` and **no custom User-Agent**: spoofed browser
-   agents are rejected, while curl's own agent is served the full
-   server-rendered page.
+1. **Stage 1 - consult the local index first.** This repo carries a
+   generated map of the whole RHEL 10 docs tree (3547 pages):
+   - `skills/rhel10-docs/references/structure.md` - every page: category, title, slug
+   - `skills/rhel10-docs/references/toc.json` - the same, machine-readable
+   - `alt-index/keywords.md` - term -> page slugs (zero singletons)
+   - `alt-index/ideas.md` - topic clusters grouped by docs category
+
+   Grep these to locate the exact page slug for the question
+   (for example `grep -i selinux alt-index/keywords.md`). Absence from the
+   index never means absence from the docs; fall through to stage 2.
+2. **Stage 2 - fetch the located page.** Web fetch tools are often refused
+   with 403 by the CDN. When that happens, fetch with plain `curl` and
+   **no custom User-Agent**: spoofed browser agents are rejected, while
+   curl's own agent is served the full server-rendered page.
 
    ```bash
    curl -s "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/<page-slug>" -o /tmp/page.html
    ```
 
-2. Red Hat pages are 1-3 MB of HTML including site navigation. Never
+3. Red Hat pages are 1-3 MB of HTML including site navigation. Never
    paste a full page into your answer. Strip the tags and locate the
    relevant section by its heading, quoting only that:
 
@@ -43,10 +52,20 @@ Hat documentation, with a citation for every claim.
    "
    ```
 
-3. Page URLs follow `/en/documentation/red_hat_enterprise_linux/10/<slug>`,
+4. Page URLs follow `/en/documentation/red_hat_enterprise_linux/10/<slug>`,
    for example `secure-using_and_configuring_firewalld`. Old-style
    `/html/...` URLs redirect. Prefer the specific guide's page over
    search-result summaries.
+
+## Maintaining the index
+
+The index is static. Rebuild it whenever Red Hat revises the docs, and
+cite the underlying page, never the index, as the source of a claim:
+
+```bash
+python3 skills/rhel10-docs/tools/build_structure.py
+python3 ~/code/skills-plumbing/tools/check_alt_index.py --alt-index alt-index
+```
 
 ## Answering rules
 

@@ -103,5 +103,5 @@ python3 ~/code/skills-plumbing/tools/check_alt_index.py --alt-index alt-index
 6. /rhel10-docs How do I add a new partition to a volume group and extend an XFS logical volume without unmounting it, and how do I confirm the growth took effect?
 7. /rhel10-docs I removed the wrong logical volume and wiped its volume group by mistake. How do I restore the LVM metadata from the automatic backup, recreate the volume group and logical volumes, reactivate them, remount the file systems, and verify the setup survives a reboot?
 8. /rhel10-docs What replaced iptables, and how do I open a port for a service with `firewall-cmd` so the rule is permanent rather than runtime only?
-9. /rhel10-docs How do I boot the system into rescue mode to repair it, and what can I do there?
+9. /rhel10-docs My server fails to boot to the graphical target. When and how should I use rescue mode, emergency mode, or a changed default target? Show me `systemctl rescue`, switching targets with `systemctl isolate`, and setting the default target for the next boots.
 10. /rhel10-docs Review the course curriculum in this repository against the RHEL 10 documentation: which topics are not covered in the RHCSA course?

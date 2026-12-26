@@ -30,8 +30,7 @@ The [`skills/rhel10-docs/`](skills/rhel10-docs/) skill makes your AI assistant a
 | /rhel10-docs How do I change an SELinux port label so a service can bind to a non-default port, and how do I verify the change survives a reboot? | 10 | RHCSA 10.7 |
 | /rhel10-docs How do I add a new partition to a volume group and extend an XFS logical volume without unmounting it, and how do I confirm the growth took effect? | 11 | RHCSA 5.3/6.4 |
 | /rhel10-docs I removed the wrong logical volume and wiped its volume group by mistake. How do I restore the LVM metadata from the automatic backup, recreate the volume group and logical volumes, reactivate them, remount the file systems, and verify the setup survives a reboot? | 11 | RHCSA 5.3/6.4 |
-| /rhel10-docs What replaced iptables, and which service owns the rules now? | 12 | RHCSA 8.4/10.1 |
-| /rhel10-docs How do I open a port for a service with `firewall-cmd`, and how do I prove the rule is permanent rather than runtime only? | 12 | RHCSA 8.4/10.1 |
+| /rhel10-docs What replaced iptables, and how do I open a port for a service with `firewall-cmd` so the rule is permanent rather than runtime only? | 12 | RHCSA 8.4/10.1 |
 | /rhel10-docs How do I boot the system into the rescue target and reset the root password from there? | 12 | RHCSA 4.2/4.3 |
 
 **The exam has no internet and no AI.** Use these to learn the material while you study. You will not have them on the day.

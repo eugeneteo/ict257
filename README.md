@@ -9,7 +9,7 @@ Use these materials to prepare for the ICT257 Red Hat System Administration cour
 | [`objectives.md`](objectives.md) | RHCSA (EX200) exam objectives with stable IDs |
 | [`coverage.md`](coverage.md) | How RH124 and RH134 cover each objective |
 | [`lessons.md`](lessons.md) | Fourteen weeks of teaching, ending with a revision walkthrough, followed by the exam |
-| [`examples/`](examples/) | Teaching examples and lab exercises for specific chapters |
+| [`examples/`](examples/) | Teaching examples and lab exercises for specific chapters, including [a sample answer](examples/ai-answer-sample.md) produced with the AI skill |
 | [`skills/rhel10-docs/`](skills/rhel10-docs/) | A skill that makes your AI assistant answer RHEL 10 questions from Red Hat docs only. See [`INSTALL.md`](skills/rhel10-docs/INSTALL.md) to install it in Claude Code, Antigravity, Codex, or GitHub Copilot. Example prompts are in [Ask your AI assistant](#ask-your-ai-assistant) |
 | [`pairings.md`](pairings.md) | Commands to pair and forms that survive a reboot |
 | [`readings.md`](readings.md) | Readings for each week with exam tips |
@@ -20,7 +20,7 @@ Use these materials to prepare for the ICT257 Red Hat System Administration cour
 
 ## Ask your AI assistant
 
-The [`skills/rhel10-docs/`](skills/rhel10-docs/) skill makes your AI assistant answer RHEL 10 questions from official Red Hat documentation only, with a citation for every claim. See [`INSTALL.md`](skills/rhel10-docs/INSTALL.md) to install it. Install it first, then start each prompt with `/rhel10-docs` as in the table. Copy the whole prompt. The Week column tells you when to try each one, and the Practises column names the exam objective it serves.
+The [`skills/rhel10-docs/`](skills/rhel10-docs/) skill makes your AI assistant answer RHEL 10 questions from official Red Hat documentation only, with a citation for every claim. See [`INSTALL.md`](skills/rhel10-docs/INSTALL.md) to install it. Install it first, then start each prompt with `/rhel10-docs` as in the table. Copy the whole prompt. To see the answer format before you install, read [a sample answer](examples/ai-answer-sample.md). The Week column tells you when to try each one, and the Practises column names the exam objective it serves.
 
 | Example Prompt | Week | Practises |
 | --- | --- | --- |
@@ -29,7 +29,7 @@ The [`skills/rhel10-docs/`](skills/rhel10-docs/) skill makes your AI assistant a
 | /rhel10-docs How do I make the journal persist across reboots, and which file sets the size limit? | 9 | RHCSA 4.8 |
 | /rhel10-docs How do I change an SELinux port label so a service can bind to a non-default port, and how do I verify the change survives a reboot? | 10 | RHCSA 10.7 |
 | /rhel10-docs How do I add a new partition to a volume group and extend an XFS logical volume without unmounting it, and how do I confirm the growth took effect? | 11 | RHCSA 5.3/6.4 |
-| /rhel10-docs I removed the wrong logical volume and wiped its volume group by mistake. How do I restore the LVM metadata from the automatic backup, recreate the volume group and logical volumes, reactivate them, remount the file systems, and verify the setup survives a reboot? | 11 | RHCSA 5.3/6.4 |
+| [/rhel10-docs I removed the wrong logical volume and wiped its volume group by mistake. How do I restore the LVM metadata from the automatic backup, recreate the volume group and logical volumes, reactivate them, remount the file systems, and verify the setup survives a reboot?](examples/ai-answer-sample.md) | 11 | RHCSA 5.3/6.4 |
 | /rhel10-docs What replaced iptables, and how do I open a port for a service with `firewall-cmd` so the rule is permanent rather than runtime only? | 12 | RHCSA 8.4/10.1 |
 | /rhel10-docs How do I boot the system into the rescue target and reset the root password from there? | 12 | RHCSA 4.2/4.3 |
 

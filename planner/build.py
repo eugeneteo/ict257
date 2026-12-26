@@ -161,7 +161,8 @@ PRACTICE = [
     (22, "Begin at the beginning, said the King", 12, "Hard", "RHCSA-7.6, 4.1, 4.2, 4.3, 7.3, 1.5", "lab start boot-grub"),
 ]
 
-DEFAULT_START = dt.date(2026, 8, 3)  # Monday of teaching week 1. Change in the sheet, not here.
+DEFAULT_START = dt.date(2027, 1, 7)  # Date of the week 1 class. Change in the sheet, not here.
+DEFAULT_EXAM = dt.date(2027, 4, 9)  # Booked exam date, still to be confirmed.
 
 STATUS_LIST = '"Not started,In progress,Done"'
 CONFIDENCE_LIST = '"1 Shaky,2 Patchy,3 OK,4 Solid,5 Exam ready"'
@@ -292,8 +293,8 @@ def build_start_here(wb):
     labels = [
         (5, "Date of your week 1 class", None,
          "This is the only cell you have to fill in. Every date in this workbook is worked out from it."),
-        (6, "Exam date, week 15", "=SemesterStart+7*14",
-         "The same weekday as your class, fourteen weeks on. Type your booked date over it if you have one."),
+        (6, "Exam date, week 15", DEFAULT_EXAM,
+         "Booked for this date, still to be confirmed. Type the confirmed date over it once you have it."),
         (7, "Last day to revise", "=ExamDate-2",
          "Nothing is scheduled after this day. The two days before the exam are yours."),
         (8, "Days until the exam", "=ExamDate-TODAY()",

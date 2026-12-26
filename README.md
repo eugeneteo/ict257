@@ -20,7 +20,7 @@ Use these materials to prepare for the ICT257 Red Hat System Administration cour
 
 ## Ask your AI assistant
 
-The [`skills/rhel10-docs/`](skills/rhel10-docs/) skill makes your AI assistant answer RHEL 10 questions from official Red Hat documentation only, with a citation for every claim. See [`INSTALL.md`](skills/rhel10-docs/INSTALL.md) to install it. Install it first, then start each prompt with `/rhel10-docs` as in the table. Copy the whole prompt. To see the answer format before you install, read [three sample answers](examples/ai-answer-sample.md): a storage recovery drill, a curriculum review, and a boot repair walkthrough. The Week column tells you when to try each one, and the Practises column names the exam objective it serves.
+The [`skills/rhel10-docs/`](skills/rhel10-docs/) skill makes your AI assistant answer RHEL 10 questions from official Red Hat documentation only, with a citation for every claim. See [`INSTALL.md`](skills/rhel10-docs/INSTALL.md) to install it. Install it first, then start each prompt with `/rhel10-docs` as in the table. Copy the whole prompt. To see the answer format before you install, read [three sample answers](examples/ai-answer-sample.md): a storage recovery drill, a curriculum review, and a boot repair walkthrough. The rows follow the teaching weeks. The Week column tells you when to try each one, and the Practises column names the exam objective it serves; the last row is optional.
 
 | Example Prompt | Week | Practises |
 | --- | --- | --- |
@@ -33,7 +33,7 @@ The [`skills/rhel10-docs/`](skills/rhel10-docs/) skill makes your AI assistant a
 | [/rhel10-docs I removed the wrong logical volume and wiped its volume group by mistake. How do I restore the LVM metadata from the automatic backup, recreate the volume group and logical volumes, reactivate them, remount the file systems, and verify the setup survives a reboot?](examples/ai-answer-sample.md) | 11 | RHCSA 5.3/6.4 |
 | /rhel10-docs What replaced iptables, and how do I open a port for a service with `firewall-cmd` so the rule is permanent rather than runtime only? | 12 | RHCSA 8.4/10.1 |
 | [/rhel10-docs My server fails to boot to the graphical target. When and how should I use rescue mode, emergency mode, or a changed default target? Show me `systemctl rescue`, switching targets with `systemctl isolate`, and setting the default target for the next boots. Which of these asks for the root password when the system boots into it?](examples/ai-answer-sample-2.md) | 12 | RHCSA 4.2/4.3, 7.3 |
-| [/rhel10-docs Review this course against the RHEL 10 documentation: which topics are not covered in the RHCSA course?](examples/ai-answer-sample-3.md) | any | curriculum review |
+| [/rhel10-docs Review this course against the RHEL 10 documentation: which topics are not covered in the RHCSA course?](examples/ai-answer-sample-3.md) | any (optional) | curriculum review |
 
 **The exam has no internet and no AI.** Use these to learn the material while you study. You will not have them on the day.
 

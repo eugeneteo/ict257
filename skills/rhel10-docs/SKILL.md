@@ -83,11 +83,9 @@ python3 ~/code/skills-plumbing/tools/check_alt_index.py --alt-index alt-index
 
 1. /rhel10-docs What replaced iptables, and which service owns the rules now?
 2. /rhel10-docs How do I add a new partition to a volume group and extend an XFS logical volume without unmounting it, and how do I confirm the growth took effect?
-3. /rhel10-docs How do I make the journal persist across reboots, and which file sets the size limit?
-4. /rhel10-docs How do I change an SELinux port label so a service can bind to a non-default port, and how do I verify the change survives a reboot?
-5. /rhel10-docs How do I boot the system into the rescue target and reset the root password from there?
-6. /rhel10-docs What is the difference between `systemctl mask` and `systemctl disable`?
-7. /rhel10-docs How do I open a port for a service with `firewall-cmd`, and how do I prove the rule is permanent rather than runtime only?
-8. /rhel10-docs How do I set a static IPv4 address and DNS server with `nmcli`, and which connection file does it write?
-9. /rhel10-docs How do I run a rootless Podman container that starts at boot under a regular user?
-10. /rhel10-docs How do I build a bootable RHEL 10 image with image mode and install it with `bootc`?
+3. /rhel10-docs I removed the wrong logical volume and wiped its volume group by mistake. How do I restore the LVM metadata from the automatic backup, recreate the volume group and logical volumes, reactivate them, remount the file systems, and verify the setup survives a reboot?
+4. /rhel10-docs How do I make the journal persist across reboots, and which file sets the size limit?
+5. /rhel10-docs How do I change an SELinux port label so a service can bind to a non-default port, and how do I verify the change survives a reboot?
+6. /rhel10-docs How do I boot the system into the rescue target and reset the root password from there?
+7. /rhel10-docs What is the difference between `systemctl mask` and `systemctl disable`?
+8. /rhel10-docs How do I open a port for a service with `firewall-cmd`, and how do I prove the rule is permanent rather than runtime only?

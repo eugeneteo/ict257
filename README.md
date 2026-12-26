@@ -11,11 +11,11 @@ Use these materials to prepare for the ICT257 Red Hat System Administration cour
 | [`lessons.md`](lessons.md) | Fourteen weeks of teaching, ending with a revision walkthrough, followed by the exam |
 | [`examples/`](examples/) | Teaching examples and lab exercises for specific chapters |
 | [`pairings.md`](pairings.md) | Commands to pair and forms that survive a reboot |
-| [`practice.md`](practice.md) | **Optional** practice challenges with [`hints.md`](hints.md) |
 | [`readings.md`](readings.md) | Readings for each week with exam tips |
 | [`resources.md`](resources.md) | Resources for preparing beyond the courseware |
 | [`planner/`](planner/) | A study planner with revision dates |
 | [`exam-day.md`](exam-day.md) | What the exam environment is like on the day |
+| [`practice.md`](practice.md) | **Optional** practice challenges with [`hints.md`](hints.md) |
 | [`skills/rhel10-docs/`](skills/rhel10-docs/) | A skill that makes your AI assistant answer RHEL 10 questions from Red Hat docs only. See [`INSTALL.md`](skills/rhel10-docs/INSTALL.md) to install it in Claude Code, Antigravity, Codex, or GitHub Copilot |
 
 ## Get the material

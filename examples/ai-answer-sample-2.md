@@ -1,96 +1,85 @@
-# A second sample: using the skill for curriculum review
+# A second sample: rescue, emergency, and targets
 
 A sample answer produced with the [`skills/rhel10-docs/`](../skills/rhel10-docs/) skill,
-captured in December 2025. The prompt here is not one of the drills in the
-[README](../README.md#ask-your-ai-assistant); it shows the skill reviewing
-this course itself against the documentation. Your answer will differ in
-wording; the format does not: every claim cites an official Red Hat page,
-and every cited page was fetched during the session.
+captured in December 2025. Your answer will differ in wording; the format
+does not: every claim cites an official Red Hat page fetched during the
+session, and commands are quoted verbatim.
 
-The prompt:
+The prompt (row 9 of the [README table](../README.md#ask-your-ai-assistant)):
 
-> /rhel10-docs review the ICT257 curriculum in this repo versus RHEL 10 documentation, what topics are not covered in the RHCSA course?
+> /rhel10-docs My RHEL 10 server fails to boot to the graphical target. When and how should I use rescue mode, emergency mode, or a changed default target? Show me `systemctl rescue`, switching targets with `systemctl isolate`, and setting the default target for the next boots.
 
 The answer:
 
-## Scope of the course
+## When to use which
 
-Per `coverage.md` in the repository, ICT257 covers the full RHCSA (EX200)
-objective set: essential tools, software management (RPM/Flatpak), shell
-scripts, running systems (boot, targets, processes, tuning, journals,
-services), local storage (partitions, LVM, file systems, NFS, autofs),
-networking (`nmcli`, firewalld), users/groups/sudo, and security (SELinux
-modes/contexts/booleans, SSH keys). The [Configure an Ethernet
-connection](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/network-configuring_an_ethernet_connection)
-page and the [Migrate from iptables to
-nftables](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/secure-migrating_from_iptables_to_nftables)
-guide illustrate the level: single-host administration tasks.
+- **Rescue mode** is the repair environment: "To troubleshoot or repair
+  the system, you can boot into the rescue mode to enter a single-user
+  environment. This happens when the system fails to reach a later target
+  and the existing booting process fails." In rescue mode, "the system
+  mounts local file systems and starts required services. It does not
+  activate network interfaces." ([Boot to rescue mode](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/administer-booting_to_rescue_mode))
+- **Targets and the emergency shell**: "By selecting or changing systemd
+  targets, you define and control selective services and units starting
+  during the boot process. You can also view the current default, switch
+  targets, or access the emergency shell prompt as needed."
+  ([Temporarily change the current target](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/administer-changing_the_current_target))
+- **The default target** decides what the machine boots into; "during the
+  boot process, the system initializes the default `systemd` target to
+  which `default.target` points", and that link lives at
+  `/etc/systemd/system/default.target`. ([Change the default target for
+  booting a system](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/administer-changing_the_default_target_to_boot_into))
 
-## Topics in the RHEL 10 documentation the course does not cover
+If the graphical target is the thing that fails, the docs' own flow is:
+drop to a lower target to repair, then set the good default back before
+rebooting.
 
-The docs tree spans 16 categories (3,547 pages); the course touches mainly
-Storage, Network, Administer (services/boot), and a slice of Secure.
-Everything below has no RHCSA objective and no teaching week:
+## How to enter rescue mode
 
-**Deploy - containers and virtualization (624 pages, none taught)**
+```bash
+# systemctl rescue
+```
 
-- Container tools: [Overview of Skopeo, Buildah, and Podman in a
-  container](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/deploy-overview_of_skopeo_buildah_and_podman_in_a_container)
-  - the exam removed containers; the course teaches them only as optional
-  practice challenges
-- Image mode / bootc - the [bootc container virtualization
-  kit](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/install-overview_of_the_bootc_container_virtualization_kit)
-- Virtualization: [Overview of virtualization features support in RHEL
-  10](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/deploy-overview_of_virtualization_features_support_in_rhel_10)
+which broadcasts "The system is going down to rescue mode NOW!" and, per
+the docs, "is similar to `systemctl isolate rescue.target`"
+([Boot to rescue mode](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/administer-booting_to_rescue_mode)).
 
-**Administer - server roles and clustering (626 pages, mostly untaught)**
+## How to switch targets in the current session
 
-- Web infrastructure: [Configuring the Apache HTTP web
-  server](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/administer-configuring_apache_http_web_server)
-- Databases (MariaDB, PostgreSQL), mail (Postfix/Dovecot), printing (CUPS)
-- High availability: [Overview of the High Availability
-  Add-On](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/administer-overview_of_high_availability)
-  (Pacemaker)
-- Management tooling: [Get started with the RHEL web
-  console](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/administer-getting_started_with_the_rhel_web_console),
-  and RHEL System Roles (Ansible automation), which appear in the docs as
-  the preferred way to automate nearly everything the course does by hand
+```bash
+$ systemctl list-units --type target
+# systemctl isolate <name>.target
+```
 
-**Secure - beyond SELinux and firewalld (258 pages, the course covers a
-fraction)**
+for example `# systemctl isolate multi-user.target`
+([Temporarily change the current target](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/administer-changing_the_current_target)).
 
-- System-wide crypto policies: [Manage system-wide cryptographic
-  policies](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/secure-manage_system_wide_cryptographic_policies)
-- FIPS mode: [Federal Information Processing Standards 140 and FIPS
-  mode](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/secure-federal_information_processing_standards_140_and_fips_mode)
-- The Audit daemon, USBGuard intrusion prevention
-  ([secure-usbguard](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/secure-usbguard)),
-  NBDE, and smart cards
+## How to change what the next boots use
 
-**Integrate and Upgrade (36 pages, untaught)**
+```bash
+# systemctl get-default
+# systemctl set-default <name>.target
+# systemctl set-default multi-user.target
+```
 
-- Identity Management / IdM domain join and SSSD, for example configuring
-  SSO for the [RHEL web console in the IdM
-  domain](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/administer-configuring_sso_authentication_for_the_rhel_web_console_in_the_idm_domain)
-- In-place upgrades: [Upgrade to RHEL 10 by using Ansible
-  roles](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/upgrade-upgrading_to_rhel_10_by_using_ansible_roles)
+which reports `Removed /etc/systemd/system/default.target` and `Created
+symlink /etc/systemd/system/default.target -> /usr/lib/systemd/system/multi-user.target`.
+Optionally switch immediately with `# systemctl isolate default.target`,
+then verify with `# systemctl get-default` and reboot
+([Change the default target for booting a system](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/administer-changing_the_default_target_to_boot_into)).
 
-**Observe, Optimize, Develop (448 pages, thin coverage)**
+**A note on "single-user mode" from older material:** in these RHEL 10
+pages, the single-user environment is rescue mode itself. For one-off
+boot-entry changes the documented tool is `grubby` - for example
+`# grubby --update-kernel=/boot/vmlinuz-$(uname -r) --args="<NEW_PARAMETER>"`
+([Change kernel command-line parameters for a single boot
+entry](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/administer-changing_kernel_command_line_parameters_for_a_single_boot_entry)).
 
-- The course teaches `tuned` profiles (RHCSA-4.6) but not Performance
-  Co-Pilot, Grafana, or system-role-based metrics: [Configuring Performance
-  Co-Pilot by using the metrics RHEL system
-  role](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/administer-configuring_performance_co_pilot_by_using_the_metrics_rhel_system_role)
-- Kernel tuning, `tuna`, IRQ balancing (Optimize); RPM packaging and
-  gcc-toolset (Develop)
-
-**Two honest caveats:** `coverage.md` itself records two internal gaps -
-RHCSA-1.11 (the `info` command and `/usr/share/doc`) and RHCSA-6.1
-(creating VFAT file systems) are objectives the courseware only partially
-teaches. And these topic clusters are not RHCSA exam objectives; they are
-the next steps the documentation maps out beyond the exam, which is what
-[`resources.md`](../resources.md) is for.
-
-Sources: every page above was fetched with HTTP 200 from docs.redhat.com
-during the session; the category counts come from the repository's docs
-index, used only as an address book.
+Sources: [Boot to rescue
+mode](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/administer-booting_to_rescue_mode)
+· [Temporarily change the current
+target](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/administer-changing_the_current_target)
+· [Change the default target for booting a
+system](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/administer-changing_the_default_target_to_boot_into)
+· [Change kernel command-line parameters for a single boot
+entry](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/administer-changing_kernel_command_line_parameters_for_a_single_boot_entry)

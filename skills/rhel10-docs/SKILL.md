@@ -99,7 +99,9 @@ python3 ~/code/skills-plumbing/tools/check_alt_index.py --alt-index alt-index
 2. /rhel10-docs How do I set a static IPv4 address and DNS server with `nmcli`, and which connection file does it write?
 3. /rhel10-docs How do I configure persistent logging with the journald RHEL system role?
 4. /rhel10-docs How do I manage SELinux network port labels with the `selinux` RHEL system role?
-5. /rhel10-docs How do I add a new partition to a volume group and extend an XFS logical volume without unmounting it, and how do I confirm the growth took effect?
-6. /rhel10-docs I removed the wrong logical volume and wiped its volume group by mistake. How do I restore the LVM metadata from the automatic backup, recreate the volume group and logical volumes, reactivate them, remount the file systems, and verify the setup survives a reboot?
-7. /rhel10-docs What replaced iptables, and how do I open a port for a service with `firewall-cmd` so the rule is permanent rather than runtime only?
-8. /rhel10-docs How do I boot the system into rescue mode to repair it, and what can I do there?
+5. /rhel10-docs A web service on my server fails to start and bind to port 8080. Walk me through the diagnosis: read the AVC denial from the audit log with `ausearch`, decide whether SELinux caused it, apply the correct SELinux port label so the service can bind, and verify the fix survives a reboot?
+6. /rhel10-docs How do I add a new partition to a volume group and extend an XFS logical volume without unmounting it, and how do I confirm the growth took effect?
+7. /rhel10-docs I removed the wrong logical volume and wiped its volume group by mistake. How do I restore the LVM metadata from the automatic backup, recreate the volume group and logical volumes, reactivate them, remount the file systems, and verify the setup survives a reboot?
+8. /rhel10-docs What replaced iptables, and how do I open a port for a service with `firewall-cmd` so the rule is permanent rather than runtime only?
+9. /rhel10-docs How do I boot the system into rescue mode to repair it, and what can I do there?
+10. /rhel10-docs Review the course curriculum in this repository against the RHEL 10 documentation: which topics are not covered in the RHCSA course?

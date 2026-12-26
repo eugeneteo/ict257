@@ -1,6 +1,6 @@
 ---
 name: rhel10-docs
-description: "Search official Red Hat documentation for Red Hat Enterprise Linux 10 (RHEL 10), answering with exact citations from docs.redhat.com. Use when the prompt involves triggers such as \"check Red Hat docs\", \"RHEL 10 docs\", \"what do Red Hat docs say\", \"look up RHEL documentation\", \"is X supported in RHEL 10\", \"what replaced X in RHEL 10\", \"docs.redhat.com\", \"official guidance on RHEL\".?
+description: "Search official Red Hat documentation for Red Hat Enterprise Linux 10 (RHEL 10), answering with exact citations from docs.redhat.com. Use when the prompt involves triggers such as \"check Red Hat docs\", \"RHEL 10 docs\", \"what do Red Hat docs say\", \"look up RHEL documentation\", \"is X supported in RHEL 10\", \"what replaced X in RHEL 10\", \"docs.redhat.com\", \"official guidance on RHEL\".
 ---
 
 # RHEL 10 documentation search
@@ -18,11 +18,35 @@ Hat documentation, with a citation for every claim.
 
 ## How to search
 
-1. Use the host's web search and page-fetch tools against `docs.redhat.com`.
-2. Red Hat pages are large. Never paste a full page into your answer;
-   locate the relevant section (by its heading anchor) and quote only that.
-3. Prefer the specific guide's page (for example, "Configuring and managing
-   networking") over search-result summaries.
+1. Use the host's web search to find the page on `docs.redhat.com`. Web
+   fetch tools are often refused with 403 by the CDN. When that happens,
+   fetch with plain `curl` and **no custom User-Agent**: spoofed browser
+   agents are rejected, while curl's own agent is served the full
+   server-rendered page.
+
+   ```bash
+   curl -s "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/<page-slug>" -o /tmp/page.html
+   ```
+
+2. Red Hat pages are 1-3 MB of HTML including site navigation. Never
+   paste a full page into your answer. Strip the tags and locate the
+   relevant section by its heading, quoting only that:
+
+   ```bash
+   python3 -I -c "
+   import re, html
+   t = open('/tmp/page.html').read()
+   t = html.unescape(re.sub(r'<[^>]+>', ' ', t))
+   t = re.sub(r'\s+', ' ', t)
+   i = t.find('<heading text>')
+   print(t[i:i+1500])
+   "
+   ```
+
+3. Page URLs follow `/en/documentation/red_hat_enterprise_linux/10/<slug>`,
+   for example `secure-using_and_configuring_firewalld`. Old-style
+   `/html/...` URLs redirect. Prefer the specific guide's page over
+   search-result summaries.
 
 ## Answering rules
 

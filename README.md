@@ -20,20 +20,20 @@ Use these materials to prepare for the ICT257 Red Hat System Administration cour
 
 ## Ask your AI assistant
 
-The [`skills/rhel10-docs/`](skills/rhel10-docs/) skill makes your AI assistant answer RHEL 10 questions from official Red Hat documentation only, with a citation for every claim. See [`INSTALL.md`](skills/rhel10-docs/INSTALL.md) to install it. Install it first, then start each prompt with `/rhel10-docs` as in the table. Copy the whole prompt. The Week column tells you when to try each one, and the Practises column names the exam objective it serves.
+The [`skills/rhel10-docs/`](skills/rhel10-docs/) skill makes your AI assistant answer RHEL 10 questions from official Red Hat documentation only, with a citation for every claim. See [`INSTALL.md`](skills/rhel10-docs/INSTALL.md) to install it. Install it first, then start each prompt with `/rhel10-docs` as in the table. Copy the whole quoted prompt. The Week column tells you when to try each one, and the Practises column names the exam objective it serves.
 
 | Prompt | Week | Practises |
 | --- | --- | --- |
-| /rhel10-docs What is the difference between `systemctl mask` and `systemctl disable` on RHEL 10? | 6 | RHCSA 7.2 |
-| /rhel10-docs How do I set a static IPv4 address and DNS server with `nmcli`, and which connection file does it write? | 7 | RHCSA 8.1/8.2 |
-| /rhel10-docs How do I make the journal persist across reboots, and which file sets the size limit? | 9 | RHCSA 4.8 |
-| /rhel10-docs How do I change an SELinux port label so a service can bind to a non-default port, and how do I verify the change survives a reboot? | 10 | RHCSA 10.7 |
-| /rhel10-docs How do I add a new partition to a volume group and extend an XFS logical volume without unmounting it, and how do I confirm the growth took effect? | 11 | RHCSA 5.3/6.4 |
-| /rhel10-docs What replaced iptables, and which service owns the rules now? | 12 | RHCSA 8.4/10.1 |
-| /rhel10-docs How do I open a port for a service with `firewall-cmd`, and how do I prove the rule is permanent rather than runtime only? | 12 | RHCSA 8.4/10.1 |
-| /rhel10-docs How do I boot the system into the rescue target and reset the root password from there? | 12 | RHCSA 4.2/4.3 |
-| /rhel10-docs How do I run a rootless Podman container that starts at boot under a regular user? | 14 | RH134 chapter 17, no EX200 objective |
-| /rhel10-docs How do I build a bootable RHEL 10 image with image mode and install it with `bootc`? | 14 | RH134 chapter 18, no EX200 objective |
+| "/rhel10-docs What is the difference between `systemctl mask` and `systemctl disable` on RHEL 10?" | 6 | RHCSA 7.2 |
+| "/rhel10-docs How do I set a static IPv4 address and DNS server with `nmcli`, and which connection file does it write?" | 7 | RHCSA 8.1/8.2 |
+| "/rhel10-docs How do I make the journal persist across reboots, and which file sets the size limit?" | 9 | RHCSA 4.8 |
+| "/rhel10-docs How do I change an SELinux port label so a service can bind to a non-default port, and how do I verify the change survives a reboot?" | 10 | RHCSA 10.7 |
+| "/rhel10-docs How do I add a new partition to a volume group and extend an XFS logical volume without unmounting it, and how do I confirm the growth took effect?" | 11 | RHCSA 5.3/6.4 |
+| "/rhel10-docs What replaced iptables, and which service owns the rules now?" | 12 | RHCSA 8.4/10.1 |
+| "/rhel10-docs How do I open a port for a service with `firewall-cmd`, and how do I prove the rule is permanent rather than runtime only?" | 12 | RHCSA 8.4/10.1 |
+| "/rhel10-docs How do I boot the system into the rescue target and reset the root password from there?" | 12 | RHCSA 4.2/4.3 |
+| "/rhel10-docs How do I run a rootless Podman container that starts at boot under a regular user?" | 14 | RH134 chapter 17, no EX200 objective |
+| "/rhel10-docs How do I build a bootable RHEL 10 image with image mode and install it with `bootc`?" | 14 | RH134 chapter 18, no EX200 objective |
 
 The exam has no internet and no AI. Use these to learn the material while you study. You will not have them on the day.
 
